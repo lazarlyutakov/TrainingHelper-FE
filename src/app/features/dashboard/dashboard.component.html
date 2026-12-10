@@ -123,7 +123,7 @@
           <th class="sortable" (click)="toggleSort('name')">Name{{ sortIndicator('name') }}</th>
           <th class="sortable" (click)="toggleSort('sport')">Sport{{ sortIndicator('sport') }}</th>
           <th class="sortable" (click)="toggleSort('distance')">Distance (km){{ sortIndicator('distance') }}</th>
-          <th class="sortable" (click)="toggleSort('movingtime')">Moving Time (min){{ sortIndicator('movingtime') }}</th>
+          <th class="sortable" (click)="toggleSort('movingtime')">Moving Time{{ sortIndicator('movingtime') }}</th>
           <th class="sortable" (click)="toggleSort('elevationgain')">Elevation Gain (m){{ sortIndicator('elevationgain') }}</th>
           <th></th>
         </tr>
@@ -135,7 +135,7 @@
             <td>{{ a.name }}</td>
             <td>{{ a.sportType }}</td>
             <td>{{ km(a.distanceMeters) }}</td>
-            <td>{{ minutes(a.movingTimeSeconds) }}</td>
+            <td>{{ hms(a.movingTimeSeconds) }}</td>
             <td>{{ elevM(a.totalElevationGainMeters) }}</td>
             <td class="row-actions">
               <a

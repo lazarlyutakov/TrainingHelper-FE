@@ -32,3 +32,9 @@ export function parseDisplayDate(text: string): string {
   if (d.getFullYear() !== year || d.getMonth() !== month - 1 || d.getDate() !== day) return '';
   return `${year}-${pad(month)}-${pad(day)}`;
 }
+
+/** Formats a duration in seconds as hh:mm:ss (hours are not capped at 24). */
+export function formatHms(totalSeconds: number): string {
+  const s = Math.max(0, Math.round(totalSeconds ?? 0));
+  return `${pad(Math.floor(s / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`;
+}

@@ -6,7 +6,7 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { ApiService } from '../../core/services/api.service';
 import { StatsSummary } from '../../core/models/stats.model';
-import { formatDate, formatDateTime, parseDisplayDate } from '../../core/utils/date-format';
+import { formatDate, formatDateTime, formatHms, parseDisplayDate } from '../../core/utils/date-format';
 import { Activity, ActivityFilters, Pagination } from '../../core/models/activity.model';
 
 const SORT_COLUMNS = [
@@ -159,7 +159,7 @@ export class DashboardComponent implements OnInit {
 
   km(meters: number): string { return (meters / 1000).toFixed(2); }
   hours(seconds: number): string { return (seconds / 3600).toFixed(2); }
-  minutes(seconds: number): string { return (seconds / 60).toFixed(1); }
+  hms(seconds: number): string { return formatHms(seconds); }
   elevM(meters: number): number { return Math.round(meters); }
   formatDate(iso: string): string { return formatDateTime(iso); }
 
